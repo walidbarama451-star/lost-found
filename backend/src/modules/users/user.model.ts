@@ -7,6 +7,9 @@ export interface UserRecord {
   email: string;
   passwordHash?: string;
   mcidId?: string;
+  mcidAccessToken?: string;
+  mcidRefreshToken?: string;
+  mcidTokenExpiresAt?: string;
   phone?: string;
   role: 'USER' | 'ADMIN';
   createdAt: Date;
@@ -20,6 +23,9 @@ const userSchema = new Schema<UserRecord>(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
     passwordHash: { type: String, select: false },
     mcidId: { type: String, unique: true, sparse: true, index: true },
+    mcidAccessToken: { type: String, select: false },
+    mcidRefreshToken: { type: String, select: false },
+    mcidTokenExpiresAt: { type: String, select: false },
     phone: { type: String, trim: true, maxlength: 30 },
     role: { type: String, enum: ['USER', 'ADMIN'], default: 'USER' },
   },

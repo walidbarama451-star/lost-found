@@ -91,27 +91,23 @@ export const env = {
   },
   get mcid(): {
     clientId: string;
-    clientSecret: string;
+    apiKey: string;
     serverId: string;
-    scopes: string;
     authorizeUrl: string;
     tokenUrl: string;
-    userInfoUrl: string;
     redirectUri: string;
   } {
     return {
       clientId: process.env.MCID_CLIENT_ID ?? '',
-      clientSecret: process.env.MCID_CLIENT_SECRET ?? '',
+      apiKey: process.env.MCID_API_KEY ?? '',
       serverId: process.env.MCID_SERVER_ID ?? '',
-      scopes: process.env.MCID_SCOPES ?? 'read_members,check_permissions',
-      authorizeUrl: process.env.MCID_AUTHORIZE_URL ?? '',
-      tokenUrl: process.env.MCID_TOKEN_URL ?? '',
-      userInfoUrl: process.env.MCID_USERINFO_URL ?? '',
+      authorizeUrl: process.env.MCID_AUTHORIZE_URL ?? 'https://mcid-api.microclub.info/api/auth/sso/authorize',
+      tokenUrl: process.env.MCID_TOKEN_URL ?? 'https://mcid-api.microclub.info/api/auth/token',
       redirectUri: process.env.MCID_REDIRECT_URI ?? '',
     };
   },
   get mcidConfigured(): boolean {
     const m = this.mcid;
-    return Boolean(m.clientId && m.authorizeUrl && m.tokenUrl && m.userInfoUrl && m.redirectUri);
+    return Boolean(m.clientId && m.serverId && m.authorizeUrl && m.tokenUrl && m.redirectUri);
   },
 };
