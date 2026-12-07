@@ -5,7 +5,8 @@ export interface UserRecord {
   username: string;
   discordUsername?: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
+  mcidId?: string;
   phone?: string;
   role: 'USER' | 'ADMIN';
   createdAt: Date;
@@ -17,7 +18,8 @@ const userSchema = new Schema<UserRecord>(
     username: { type: String, required: true, trim: true, minlength: 3, maxlength: 30 },
     discordUsername: { type: String, trim: true, minlength: 2, maxlength: 32 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
-    passwordHash: { type: String, required: true, select: false },
+    passwordHash: { type: String, select: false },
+    mcidId: { type: String, unique: true, sparse: true, index: true },
     phone: { type: String, trim: true, maxlength: 30 },
     role: { type: String, enum: ['USER', 'ADMIN'], default: 'USER' },
   },

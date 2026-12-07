@@ -69,7 +69,7 @@ Copy-Item .env.example .env
 | `MONGODB_URI` | MongoDB connection string |
 | `JWT_SECRET` | **Required in production.** Cookie signing secret — generate a long random value |
 | `JWT_EXPIRES_IN` | Access cookie lifetime (default `30m`) |
-| `CLIENT_URL` | Exact frontend origin, used for CORS + CSRF origin checks (`http://localhost:5173`) |
+| `CLIENT_URL` | Exact frontend origin, used for CORS + CSRF origin checks (`http://localhost:3000`) |
 | `IMAGE_STORAGE` | `local` (disk fallback, no account needed) or `cloudinary` |
 | `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Server-side only; when all three are set with `IMAGE_STORAGE=cloudinary`, images go to Cloudinary |
 | `HF_TOKEN` | Hugging Face token enabling **photo matching** (free at huggingface.co/settings/tokens). Without it, matching falls back to text similarity |
@@ -86,7 +86,7 @@ Copy-Item .env.example .env
 cd backend
 npm run dev
 
-# Terminal 2 — web app on http://localhost:5173
+# Terminal 2 — web app on http://localhost:3000
 cd frontend
 npm run dev
 ```

@@ -1,20 +1,30 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthContext';
 import { loginSchema, type LoginInput } from '@/features/auth/authSchemas';
 import { toDisplayError, validateWith } from '@/shared/lib/validation';
 import { Button } from '@/shared/ui/Button';
 import { errorClass, fieldClass, inputClass, labelClass } from '@/shared/ui/formStyles';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api';
+
+const MCID_ERRORS: Record<string, string> = {
+  mcid_failed: 'MCID sign-in failed. Please try again.',
+  mcid_not_configured: 'MCID sign-in is not set up yet.',
+};
+
 const LoginPage = (): ReactNode => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const from = (location.state as { from?: string } | null)?.from ?? '/dashboard';
 
   const [values, setValues] = useState<LoginInput>({ email: '', password: '' });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(
+    MCID_ERRORS[searchParams.get('error') ?? ''] ?? null,
+  );
   const [submitting, setSubmitting] = useState(false);
 
   const set = (patch: Partial<LoginInput>) => {
@@ -125,6 +135,13 @@ const LoginPage = (): ReactNode => {
             {submitting ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
+
+        <a
+          href={`${API_BASE}/auth/mcid`}
+          className="mt-4 flex w-full items-center justify-center rounded-lg border border-line px-4 py-2 text-sm font-medium text-ink hover:bg-surface"
+        >
+          Sign in with MCID
+        </a>
 
         <p className="mt-5 text-sm text-ink-muted">
           New here?{' '}

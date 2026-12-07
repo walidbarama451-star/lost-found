@@ -43,7 +43,7 @@ export const env = {
     return Number.isInteger(value) && value >= 4 && value <= 15 ? value : fallback;
   },
   get clientUrl(): string {
-    return process.env.CLIENT_URL ?? 'http://localhost:5173';
+    return process.env.CLIENT_URL ?? 'http://localhost:3000';
   },
   get imageStorage(): 'cloudinary' | 'local' {
     const explicit = process.env.IMAGE_STORAGE;
@@ -88,5 +88,30 @@ export const env = {
   get userCacheTtlMs(): number {
     const value = Number(process.env.USER_CACHE_TTL_MS ?? '30000');
     return Number.isInteger(value) && value >= 0 ? value : 30000;
+  },
+  get mcid(): {
+    clientId: string;
+    clientSecret: string;
+    serverId: string;
+    scopes: string;
+    authorizeUrl: string;
+    tokenUrl: string;
+    userInfoUrl: string;
+    redirectUri: string;
+  } {
+    return {
+      clientId: process.env.MCID_CLIENT_ID ?? '',
+      clientSecret: process.env.MCID_CLIENT_SECRET ?? '',
+      serverId: process.env.MCID_SERVER_ID ?? '',
+      scopes: process.env.MCID_SCOPES ?? 'read_members,check_permissions',
+      authorizeUrl: process.env.MCID_AUTHORIZE_URL ?? '',
+      tokenUrl: process.env.MCID_TOKEN_URL ?? '',
+      userInfoUrl: process.env.MCID_USERINFO_URL ?? '',
+      redirectUri: process.env.MCID_REDIRECT_URI ?? '',
+    };
+  },
+  get mcidConfigured(): boolean {
+    const m = this.mcid;
+    return Boolean(m.clientId && m.authorizeUrl && m.tokenUrl && m.userInfoUrl && m.redirectUri);
   },
 };

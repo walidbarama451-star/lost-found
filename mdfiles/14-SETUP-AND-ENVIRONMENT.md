@@ -71,7 +71,7 @@ NODE_ENV=development
 PORT=5000
 MONGODB_URI=mongodb_connection_string
 JWT_SECRET=replace_with_long_random_secret
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://localhost:3000
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
@@ -100,7 +100,7 @@ npm install
 npm run dev
 ```
 
-Vite normally serves at `http://localhost:5173`; Express can serve at `http://localhost:5000`.
+Vite normally serves at `http://localhost:3000`; Express can serve at `http://localhost:5000`.
 
 ## MongoDB Atlas checklist
 
