@@ -20,7 +20,14 @@ async function main(): Promise<void> {
 
   const shutdown = async (signal: string): Promise<void> => {
     console.log(`[api] received ${signal}, shutting down`);
+    
+    const forceExit = setTimeout(() => {
+      console.error('[api] forced exit after 30s');
+      process.exit(1);
+    }, 30_000);
+    
     server.close(async () => {
+      clearTimeout(forceExit);
       await mongoose.disconnect();
       process.exit(0);
     });

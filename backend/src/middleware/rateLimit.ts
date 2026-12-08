@@ -34,3 +34,11 @@ export const searchLimiter = rateLimit({
   keyGenerator: (req) => req.user?.id ?? 'anonymous',
   message: jsonMessage('Too many searches, please try again later'),
 });
+
+export const mcidLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: jsonMessage('Too many MCID sign-in attempts, please try again later'),
+});

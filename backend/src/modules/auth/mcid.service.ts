@@ -66,10 +66,16 @@ export async function exchangeCode(code: string): Promise<McidTokenResponse> {
       code,
       redirectUri,
     }),
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
     const errorData = (await response.json().catch(() => ({}))) as { error?: string; error_description?: string };
+    
+    if (response.status === 401 && !apiKey) {
+      console.error('[mcid] MCID rejected the request and no MCID_API_KEY is set.');
+    }
+    
     throw AppError.unauthorized(errorData.error_description || 'MCID rejected the sign-in code');
   }
 
