@@ -70,13 +70,17 @@ export async function exchangeCode(code: string): Promise<McidTokenResponse> {
   });
 
   if (!response.ok) {
-    const errorData = (await response.json().catch(() => ({}))) as { error?: string; error_description?: string };
-    
+    const raw = await response.text().catch(() => '');
+    console.error(`[mcid] token exchange failed: HTTP ${response.status} ${raw}`);
     if (response.status === 401 && !apiKey) {
       console.error('[mcid] MCID rejected the request and no MCID_API_KEY is set.');
     }
-    
-    throw AppError.unauthorized(errorData.error_description || 'MCID rejected the sign-in code');
+    let message = 'MCID rejected the sign-in code';
+    try {
+      const parsed = JSON.parse(raw) as { message?: string; error_description?: string };
+      message = parsed.message || parsed.error_description || message;
+    } catch { /* body was not JSON */ }
+    throw AppError.unauthorized(message);
   }
 
   const data = (await response.json()) as McidTokenResponse;
